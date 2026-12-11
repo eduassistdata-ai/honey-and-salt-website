@@ -1,0 +1,20 @@
+# Honey & Salt — Cultural Luxury Halal Bakery & Catering
+
+> Small-batch, 100% halal gourmet cookies, brownies, savory chicken tikka rolls, Kashmiri chai stations, and bespoke grazing tables across Lahore (DHA Phase 6), Dubai, and Houston.
+
+## Dedicated City Websites
+- Lahore (DHA Phase 6, Flagship): https://honeyandsalt.vercel.app/lahore (Currency: PKR, Order via Instagram DM @honeyandsaltofficial)
+- Dubai (UAE): https://honeyandsalt.vercel.app/dubai (Currency: AED, Majlis & Corporate Gifting via Instagram DM @honeyandsaltofficial)
+- Houston (TX, USA): https://honeyandsalt.vercel.app/houston (Currency: USD, 100% Halal seed-oil-free & dye-free micro-wholesale & catering via @honeyandsalthouston)
+
+## Core Pages
+- Interactive Menu: https://honeyandsalt.vercel.app/menu
+- Drag-and-Drop Custom Catering Builder: https://honeyandsalt.vercel.app/catering
+- The Dastarkhwan Journal (9 City-Personalized E-E-A-T Guides): https://honeyandsalt.vercel.app/blog
+- All Branches & Partners: https://honeyandsalt.vercel.app/locations
+
+## Signature Offerings
+- Salted Caramel Stuffed Cookie, Double Chocolate Lotus Cookie, Nutella S'mores Cookie, Triple Chocolate Chunk Cookie
+- Magic Layered Brownie, Lotus & Nutella Blondie, Bento Bites, Mini Bundt Cakes, Geode Cakes, Cakesicles
+- Clean-Label Houston Drops (3/6/12-count), Keto Tahini Cookies, Blueberry Flax Cookies, Cinnamon Buns, GF Banana Bread
+- Halal Chicken Tikka Rolls, Kashmiri Chai Service, Salted Honey Latte, Styled Grazing Tables & Corporate Gifting

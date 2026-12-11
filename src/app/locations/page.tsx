@@ -79,17 +79,17 @@ export default function LocationsPage() {
                 </div>
 
                 <div className="mt-7 space-y-2.5">
-                  <button
-                    type="button"
+                  <Link
+                    href={`/${key}`}
                     onClick={() => setCity(key)}
-                    className={`w-full rounded-full px-5 py-2.5 font-sans text-xs font-semibold transition ${
+                    className={`block w-full rounded-full px-5 py-2.5 text-center font-sans text-xs font-semibold transition ${
                       isActive
                         ? "bg-[#B5C8E6] text-[#47161C]"
                         : "border border-[#FCF2E1]/25 text-[#FCF2E1] hover:border-[#B5C8E6]"
                     }`}
                   >
-                    {isActive ? "Selected as Active Kitchen" : `Switch to ${b.shortName}`}
-                  </button>
+                    Open {b.shortName} Website ({b.currency})
+                  </Link>
                   <div className="flex gap-2">
                     <a
                       href={b.instagramDmUrl}

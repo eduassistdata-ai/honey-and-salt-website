@@ -37,8 +37,55 @@ export function KashikariDivider({
   );
 }
 
+/** Quiet Lahore architectural backdrop: subtle Mughal arch & Badshahi dome silhouette */
+export function LahoreBackdrop({ tone = "dark" }: { tone?: "dark" | "light" }) {
+  const stroke = tone === "dark" ? "#C49A45" : "#47161C";
+  const opacity = tone === "dark" ? "opacity-[0.09]" : "opacity-[0.06]";
+
+  return (
+    <div
+      className={`pointer-events-none absolute inset-0 overflow-hidden ${opacity}`}
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 1200 420"
+        fill="none"
+        preserveAspectRatio="xMidYMax slice"
+        className="h-full w-full"
+      >
+        {/* Subtle Badshahi Mosque & Lahore Fort architectural horizon */}
+        <path
+          d="M0 390H180V270C180 230 220 205 260 205C300 205 340 230 340 270V390H430V250C430 165 510 110 600 72C690 110 770 165 770 250V390H860V270C860 230 900 205 940 205C980 205 1020 230 1020 270V390H1200"
+          stroke={stroke}
+          strokeWidth="1.4"
+        />
+        {/* Left & Right Minaret silhouettes */}
+        <path
+          d="M110 390V155L125 130L140 155V390M1060 390V155L1075 130L1090 155V390"
+          stroke={stroke}
+          strokeWidth="1.2"
+        />
+        {/* Central Mughal cusped arch */}
+        <path
+          d="M510 390V275C510 230 550 205 600 185C650 205 690 230 690 275V390"
+          stroke={stroke}
+          strokeWidth="1.2"
+        />
+        {/* Geometric Kashikari lattice dots */}
+        <circle cx="600" cy="138" r="4" stroke={stroke} strokeWidth="1" />
+        <circle cx="260" cy="245" r="3" stroke={stroke} strokeWidth="1" />
+        <circle cx="940" cy="245" r="3" stroke={stroke} strokeWidth="1" />
+      </svg>
+    </div>
+  );
+}
+
 /** Crisp inline Instagram glyph (lucide-react v1+ omits brand icons) */
-export function InstagramIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+export function InstagramIcon({
+  className = "h-3.5 w-3.5",
+}: {
+  className?: string;
+}) {
   return (
     <svg
       viewBox="0 0 24 24"

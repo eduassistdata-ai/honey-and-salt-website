@@ -14,8 +14,13 @@ import {
 import { BRANCHES, BRAND } from "@/data/brand";
 import { BLOG_POSTS } from "@/data/blog";
 import { useCityOrder } from "@/context/CityOrderContext";
-import { JharokhaFrame, KashikariDivider } from "@/components/CulturalMotifs";
+import {
+  JharokhaFrame,
+  KashikariDivider,
+  LahoreBackdrop,
+} from "@/components/CulturalMotifs";
 import { MenuShowcase } from "@/components/MenuShowcase";
+import { MenuVideoReel } from "@/components/MenuVideoReel";
 
 export default function HomePage() {
   const { branch } = useCityOrder();
@@ -32,9 +37,10 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* 1. HERO BAND: Deep Burgundy + Real Theme + Mughal Jharokha Arch */}
+      {/* 1. HERO BAND: Deep Burgundy + Real Theme + Lahore Architectural Backdrop */}
       <section className="relative overflow-hidden bg-[#47161C] px-6 pb-20 pt-10 sm:pt-16">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12">
+        <LahoreBackdrop tone="dark" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -219,9 +225,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. SIGNATURES & CITY-AWARE MENU PREVIEW */}
+      {/* 3. LOOPING BAKING REEL & SIGNATURES PREVIEW */}
       <section className="bg-[#47161C] px-6 py-20 text-[#FCF2E1]">
         <div className="mx-auto max-w-6xl">
+          <div className="mb-16">
+            <MenuVideoReel />
+          </div>
+
           <div className="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div>
               <h2 className="font-display text-3xl text-[#FCF2E1] sm:text-4xl">
@@ -409,25 +419,31 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Three Cities Quick Strip */}
+          {/* Three Dedicated City Websites Strip */}
           <div className="mt-16 grid gap-4 rounded-2xl border border-[#47161C]/15 bg-[#47161C] p-6 text-[#FCF2E1] md:grid-cols-3">
             {(["lahore", "dubai", "houston"] as const).map((key) => {
               const b = BRANCHES[key];
               return (
-                <div
+                <Link
                   key={key}
-                  className="rounded-xl border border-[#FCF2E1]/10 bg-[#320E13] p-4"
+                  href={`/${key}`}
+                  className="group rounded-xl border border-[#FCF2E1]/10 bg-[#320E13] p-5 transition hover:border-[#C49A45]"
                 >
-                  <h3 className="font-display text-lg text-[#FCF2E1]">
-                    {b.name}
-                  </h3>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-lg text-[#FCF2E1]">
+                      {b.name}
+                    </h3>
+                    <span className="rounded-full bg-[#B5C8E6]/15 px-2.5 py-0.5 font-sans text-[10px] font-semibold text-[#B5C8E6]">
+                      {b.currency}
+                    </span>
+                  </div>
                   <p className="mt-1 font-serif text-xs text-[#FCF2E1]/75">
                     {b.neighborhoods}
                   </p>
-                  <p className="mt-2 font-sans text-[11px] text-[#B5C8E6]">
-                    {b.instagramHandle}
+                  <p className="mt-3 font-sans text-[11px] font-semibold text-[#C49A45] group-hover:underline">
+                    Open {b.shortName} Website ({b.instagramHandle})
                   </p>
-                </div>
+                </Link>
               );
             })}
           </div>

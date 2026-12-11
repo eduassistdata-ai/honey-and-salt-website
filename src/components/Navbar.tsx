@@ -24,24 +24,24 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#FCF2E1]/15 bg-[#47161C]/95 backdrop-blur-md">
-      {/* Subtle Top City Selector Bar */}
+      {/* Top Branch Websites & Currency Bar */}
       <div className="border-b border-[#FCF2E1]/10 bg-[#320E13] px-4 py-1.5 text-xs text-[#FCF2E1]/90">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 font-sans">
             <MapPin className="h-3.5 w-3.5 text-[#C49A45]" />
-            <span className="text-[#FCF2E1]/80">Select kitchen:</span>
+            <span className="text-[#FCF2E1]/80">Dedicated city websites:</span>
           </div>
           <div
-            className="flex items-center gap-1.5 font-sans"
+            className="flex flex-wrap items-center gap-1.5 font-sans"
             role="group"
             aria-label="Select Honey & Salt branch city"
           >
             {CITIES.map((c) => {
-              const active = city === c;
+              const active = city === c || pathname === `/${c}`;
               return (
-                <button
+                <Link
                   key={c}
-                  type="button"
+                  href={`/${c}`}
                   onClick={() => setCity(c)}
                   className={`rounded-full px-3 py-0.5 text-xs font-medium transition ${
                     active
@@ -50,14 +50,14 @@ export function Navbar() {
                   }`}
                 >
                   {c === "lahore" ? "Lahore DHA 6" : BRANCHES[c].shortName}
-                </button>
+                </Link>
               );
             })}
           </div>
         </div>
       </div>
 
-      {/* Main Navigation Row */}
+      {/* Main Navigation Row with Prominent Centered Logo */}
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <div className="flex items-center gap-3 md:hidden">
           <button
@@ -90,30 +90,38 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Centered Real Honey & Salt Logo */}
+        {/* Larger Centered Real Honey & Salt Logo */}
         <Link
           href="/"
-          className="group flex items-center gap-2.5 focus:outline-none"
+          className="group flex flex-col items-center gap-1 focus:outline-none sm:flex-row sm:gap-3"
           aria-label="Honey & Salt Home"
         >
-          <div className="relative h-12 w-12 overflow-hidden rounded-full border border-[#C49A45]/40 bg-[#47161C] p-0.5 transition group-hover:scale-105">
+          <div className="relative h-16 w-16 overflow-hidden rounded-full border border-[#C49A45]/55 bg-[#47161C] p-1 shadow-md transition group-hover:scale-105 sm:h-[72px] sm:w-[72px]">
             <Image
               src={BRAND.logoPath}
               alt="Honey & Salt real logo"
-              width={48}
-              height={48}
+              width={72}
+              height={72}
               className="h-full w-full object-contain"
               priority
             />
           </div>
-          <span className="font-display text-xl tracking-wide text-[#FCF2E1] sm:text-2xl">
-            Honey &amp; Salt
-          </span>
+          <div className="text-center sm:text-left">
+            <span className="block font-display text-xl leading-none tracking-wide text-[#FCF2E1] sm:text-2xl">
+              Honey &amp; Salt
+            </span>
+            <span className="hidden font-sans text-[10px] tracking-widest text-[#C49A45] sm:block">
+              LAHORE · DUBAI · HOUSTON
+            </span>
+          </div>
         </Link>
 
         {/* Right Desktop Links + Box Bag */}
         <div className="flex items-center gap-6">
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Secondary">
+          <nav
+            className="hidden items-center gap-7 md:flex"
+            aria-label="Secondary"
+          >
             {NAV_LINKS.slice(2).map((item) => {
               const active =
                 pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -162,6 +170,21 @@ export function Navbar() {
                 {item.label}
               </Link>
             ))}
+            <div className="mt-2 flex flex-wrap gap-2 border-t border-[#FCF2E1]/10 pt-4">
+              {CITIES.map((c) => (
+                <Link
+                  key={c}
+                  href={`/${c}`}
+                  onClick={() => {
+                    setCity(c);
+                    setMobileOpen(false);
+                  }}
+                  className="rounded-full border border-[#C49A45]/40 px-3 py-1 font-sans text-xs text-[#FCF2E1]"
+                >
+                  {BRANCHES[c].name}
+                </Link>
+              ))}
+            </div>
           </nav>
         </div>
       )}

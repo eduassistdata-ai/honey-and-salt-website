@@ -4,6 +4,7 @@ import React from "react";
 import { useCityOrder } from "@/context/CityOrderContext";
 import { BRANCHES, CityId } from "@/data/brand";
 import { MenuShowcase } from "@/components/MenuShowcase";
+import { MenuVideoReel } from "@/components/MenuVideoReel";
 import { KashikariDivider } from "@/components/CulturalMotifs";
 
 const CITIES: CityId[] = ["lahore", "dubai", "houston"];
@@ -61,6 +62,10 @@ export default function MenuPage() {
               {branch.orderingMode}
             </span>
           </div>
+        </div>
+
+        <div className="mb-10 mt-8">
+          <MenuVideoReel />
         </div>
 
         <KashikariDivider tone="light" />

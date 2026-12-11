@@ -3,9 +3,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Check } from "lucide-react";
-import { InstagramIcon } from "@/components/CulturalMotifs";
+import { Check, Sparkles } from "lucide-react";
 import { BRANCHES, BRAND } from "@/data/brand";
+import { InstagramIcon } from "@/components/CulturalMotifs";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -72,15 +72,18 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Three Cities Directory */}
+          {/* Dedicated City Websites Directory */}
           <div className="grid gap-6 sm:grid-cols-3 lg:col-span-5">
             {(["lahore", "dubai", "houston"] as const).map((key) => {
               const b = BRANCHES[key];
               return (
                 <div key={key}>
-                  <h3 className="font-display text-base text-[#47161C]">
-                    {b.shortName}
-                  </h3>
+                  <Link
+                    href={`/${key}`}
+                    className="font-display text-base text-[#47161C] underline decoration-[#47161C]/35 underline-offset-4 hover:decoration-[#47161C]"
+                  >
+                    {b.shortName} Site
+                  </Link>
                   <p className="mt-1.5 font-serif text-xs leading-relaxed text-[#47161C]/80">
                     {b.addressLabel}
                   </p>
@@ -92,7 +95,7 @@ export function Footer() {
             })}
           </div>
 
-          {/* Newsletter Signup (Preserving Original Squarespace Footer Pattern) */}
+          {/* Newsletter Signup */}
           <div className="lg:col-span-3">
             <h3 className="font-display text-lg text-[#47161C]">
               Receive drop alerts &amp; stories
@@ -128,25 +131,38 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#47161C]/15 pt-6 text-xs text-[#47161C]/75 sm:flex-row">
-          <p className="font-sans">
-            © {new Date().getFullYear()} Honey &amp; Salt · Lahore (DHA Phase 6),
-            Dubai &amp; Houston
-          </p>
-          <div className="flex gap-5 font-sans">
-            <Link href="/menu" className="hover:text-[#47161C]">
-              Menu
-            </Link>
-            <Link href="/catering" className="hover:text-[#47161C]">
-              Catering
-            </Link>
+        {/* Bottom Copyright, SEO Links & Subtle Made by Atech Credit */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#47161C]/15 pt-6 text-xs text-[#47161C]/80 sm:flex-row">
+          <div className="flex flex-wrap items-center justify-center gap-4 font-sans sm:justify-start">
+            <span>
+              © {new Date().getFullYear()} Honey &amp; Salt · Lahore DHA 6,
+              Dubai &amp; Houston
+            </span>
             <Link href="/blog" className="hover:text-[#47161C]">
               Journal
             </Link>
-            <Link href="/locations" className="hover:text-[#47161C]">
-              Branches
-            </Link>
+            <a href="/llms.txt" className="hover:text-[#47161C]">
+              llms.txt
+            </a>
+            <a href="/sitemap.xml" className="hover:text-[#47161C]">
+              Sitemap
+            </a>
           </div>
+
+          <a
+            href="https://builtbyatech.vercel.app/?client=Honey+%26+Salt"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#47161C]/25 bg-[#47161C] px-3.5 py-1 font-sans text-[11px] font-medium text-[#FCF2E1] transition hover:bg-[#320E13]"
+          >
+            <Sparkles className="h-3 w-3 text-[#C49A45]" />
+            <span>
+              Made for <strong>Honey &amp; Salt</strong> by{" "}
+              <strong className="text-[#B5C8E6] underline decoration-[#C49A45]/70 underline-offset-2">
+                Atech
+              </strong>
+            </span>
+          </a>
         </div>
       </div>
     </footer>

@@ -52,7 +52,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Cookies & Drops",
     description:
       "Rich dark-cocoa cookie dough stuffed with spiced Biscoff caramel core and crowned with crisp cookie crumble.",
-    image: "/images/menu/drop-3ct.png",
+    image: "/images/menu/cookie-shaam-6.png",
     cities: ["lahore", "dubai"],
     prices: {
       lahore: "Rs. 735",
@@ -67,7 +67,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Cookies & Drops",
     description:
       "Warm hazelnut-chocolate center topped with toasted marshmallow and dark chocolate chunks.",
-    image: "/images/menu/drop-6ct.png",
+    image: "/images/menu/cookie-shaam-7.png",
     cities: ["lahore", "dubai"],
     prices: {
       lahore: "Custom Box / Drop",
@@ -113,7 +113,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Cookies & Drops",
     description:
       "Clean-ingredient wellness bakes made with stone-ground tahini, organic flax, and zero refined corn syrup.",
-    image: "/images/editorial/about-baking.jpg",
+    image: "/images/menu/cookie-shaam-9.png",
     cities: ["houston"],
     prices: {
       houston: "Small-Batch / Wholesale",
@@ -126,7 +126,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Brownies & Cakes",
     description:
       "Fudgy dark chocolate brownie layered with toasted crunch and molten salted caramel ribbons.",
-    image: "/images/menu/drop-6ct.png",
+    image: "/images/menu/cookie-shaam-12.png",
     cities: ["lahore", "dubai", "houston"],
     prices: {
       lahore: "Rs. 670",
@@ -142,7 +142,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Brownies & Cakes",
     description:
       "Brown-butter blondie marbled with caramelized Biscoff spread and velvety hazelnut chocolate.",
-    image: "/images/menu/drop-3ct.png",
+    image: "/images/menu/cookie-shaam-13.png",
     cities: ["lahore", "dubai"],
     prices: {
       lahore: "Rs. 760",
@@ -170,7 +170,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Brownies & Cakes",
     description:
       "Cream-cheese frosted cinnamon buns, regular & gluten-free banana bread loaves, apple cider loaves, and 7\"/9\" cheesecakes.",
-    image: "/images/editorial/about-baking.jpg",
+    image: "/images/menu/bakes-5478.jpg",
     cities: ["houston"],
     prices: {
       houston: "Custom / Café Wholesale",
@@ -183,7 +183,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Savory & Breakfast",
     description:
       "Smoky Lahori-spiced chicken tikka wrapped in tender golden pastry—built for clean on-the-go mornings and office trays.",
-    image: "/images/editorial/corporate-catering.png",
+    image: "/images/editorial/catering-7743.png",
     cities: ["houston", "dubai", "lahore"],
     prices: {
       houston: "Café Partner / Platters",
@@ -199,7 +199,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Chai & Beverages",
     description:
       "Velvety rose-pink Kashmiri chai finished with crushed pistachios & cardamom, alongside our signature iced salted honey latte.",
-    image: "/images/editorial/grazing-tables.png",
+    image: "/images/editorial/corporate-catering.png",
     cities: ["houston", "dubai", "lahore"],
     prices: {
       lahore: "Rs. 735 (Latte)",

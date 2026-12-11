@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { X, Plus, Minus, Trash2, Check, Copy } from "lucide-react";
+import { X, Plus, Minus, Trash2, Check, Copy, Phone } from "lucide-react";
+import { BRAND } from "@/data/brand";
 import { useCityOrder } from "@/context/CityOrderContext";
 import { InstagramIcon } from "@/components/CulturalMotifs";
 
@@ -17,7 +18,6 @@ export function BoxDrawer() {
     removeFromBox,
     clearBox,
   } = useCityOrder();
-
   const [copied, setCopied] = useState(false);
 
   if (!isDrawerOpen) return null;
@@ -31,13 +31,15 @@ export function BoxDrawer() {
     )
     .join("\n");
 
-  const orderMessage = `Assalam o Alaikum Honey & Salt (${branch.name}),\n\nI would like to order:\n${summaryLines}\n\nPlease confirm availability and delivery/pickup details.`;
+  const cityWebsiteUrl = `${BRAND.siteUrl}${branch.sitePath}`;
+
+  const orderMessage = `Assalam o Alaikum Honey & Salt (${branch.name}),\n\nI would like to order:\n${summaryLines}\n\nWebsite: ${cityWebsiteUrl}\nPlease confirm availability and delivery/pickup details.`;
 
   const copyOrderSummary = async () => {
     try {
       await navigator.clipboard.writeText(orderMessage);
       setCopied(true);
-      setTimeout(() => setCopied(false), 4000);
+      setTimeout(() => setCopied(false), 4500);
     } catch {
       setCopied(false);
     }
@@ -150,14 +152,15 @@ export function BoxDrawer() {
               <span className="font-semibold text-[#B5C8E6]">
                 {branch.instagramHandle}
               </span>{" "}
-              on Instagram. Clicking below copies your box list so you can paste
-              and send immediately.
+              with your itemized box &amp; website link ({cityWebsiteUrl})
+              copied automatically.
             </p>
             {copied && (
               <div className="mb-3 flex items-center gap-2 rounded-xl border border-[#C49A45]/40 bg-[#47161C] px-3 py-2 font-sans text-xs text-[#FCF2E1]">
                 <Check className="h-3.5 w-3.5 shrink-0 text-[#B5C8E6]" />
                 <span>
-                  Order copied — paste in {branch.instagramHandle} DM!
+                  Order &amp; website link copied — paste in{" "}
+                  {branch.instagramHandle} DM!
                 </span>
               </div>
             )}
@@ -172,18 +175,32 @@ export function BoxDrawer() {
                 <InstagramIcon className="h-4 w-4" />
                 Send Order to {branch.instagramHandle}
               </a>
+              {branch.phoneHref ? (
+                <a
+                  href={branch.phoneHref}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#C49A45]/50 py-2 font-sans text-xs font-semibold text-[#FCF2E1] hover:bg-[#47161C]"
+                >
+                  <Phone className="h-3.5 w-3.5 text-[#C49A45]" />
+                  Call {branch.phoneDisplay}
+                </a>
+              ) : (
+                <p className="text-center font-sans text-[11px] text-[#9F8B92]">
+                  Need a phone call? Mention your number in Instagram DM for an
+                  immediate callback.
+                </p>
+              )}
               <button
                 type="button"
                 onClick={copyOrderSummary}
                 className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[#FCF2E1]/20 py-2 font-sans text-xs text-[#FCF2E1]/85 hover:bg-[#FCF2E1]/10"
               >
                 <Copy className="h-3.5 w-3.5" />
-                {copied ? "Copied Order Text" : "Copy Order Summary Only"}
+                {copied ? "Copied Order + Website Link" : "Copy Order Summary"}
               </button>
               <button
                 type="button"
                 onClick={clearBox}
-                className="w-full py-1.5 font-sans text-xs text-[#FCF2E1]/70 hover:text-[#FCF2E1]"
+                className="w-full py-1 font-sans text-xs text-[#FCF2E1]/70 hover:text-[#FCF2E1]"
               >
                 Clear Box
               </button>
