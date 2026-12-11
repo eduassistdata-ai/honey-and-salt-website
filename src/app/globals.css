@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  /* Extracted Honey & Salt Brand Theme */
+  --hs-burgundy: #47161C;
+  --hs-burgundy-deep: #320E13;
+  --hs-cream: #FCF2E1;
+  --hs-cream-soft: #F7EAD5;
+  --hs-periwinkle: #B5C8E6;
+  --hs-periwinkle-hover: #C8D7EE;
+  --hs-blush: #E9DAD7;
+  --hs-mauve: #9F8B92;
+
+  /* Lahore Cultural Heritage Accents */
+  --hs-brass: #C49A45;
+  --hs-brass-muted: rgba(196, 154, 69, 0.35);
+}
+
+@theme inline {
+  --color-background: var(--hs-burgundy);
+  --color-foreground: var(--hs-cream);
+  --font-display: var(--font-marcellus), Georgia, serif;
+  --font-serif: var(--font-pt-serif), Georgia, serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: var(--font-urdu), serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--hs-burgundy);
+  color: var(--hs-cream);
+  font-family: var(--font-pt-serif), Georgia, serif;
+  overflow-x: hidden;
+}
+
+/* Mughal Jharokha Arch Frame */
+.jharokha-arch {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+/* Subtle Wazir Khan Kashikari Lattice Divider */
+.kashikari-rule {
+  background-image: radial-gradient(circle at center, rgba(196, 154, 69, 0.45) 1px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
